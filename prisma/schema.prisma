@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postSlug  String
+  nickname  String
+  content   String
+  ipHash    String
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  dateStart   DateTime
+  dateEnd     DateTime?
+  description String?
+  createdAt   DateTime @default(now())
+}
